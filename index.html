@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Archana Goud — QA Automation Engineer specializing in Python, Selenium, Pytest, BDD, API testing and CI/CD.">
+  <meta name="theme-color" content="#101827">
+  <title>Archana Goud | QA Automation Engineer</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121d2e;
+      --surface-2: #172438;
+      --text: #eef4ff;
+      --muted: #a8b6ca;
+      --accent: #6ee7c2;
+      --accent-2: #79a9ff;
+      --line: rgba(255,255,255,.11);
+      --shadow: 0 22px 60px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 80% 0%, rgba(121,169,255,.13), transparent 28rem),
+        radial-gradient(circle at 5% 25%, rgba(110,231,194,.09), transparent 25rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { padding: 88px 0 76px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 700; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(110,231,194,.12); }
+    h1 { font-size: clamp(2.65rem, 6vw, 4.7rem); line-height: 1.05; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 680px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 10px; font-weight: 750; border: 1px solid var(--line); transition: .2s ease; }
+    .btn-primary { background: var(--accent); color: #082018; border-color: var(--accent); }
+    .btn-secondary { background: rgba(255,255,255,.04); }
+    .btn:hover { transform: translateY(-2px); }
+    .profile-card { padding: 28px; background: linear-gradient(145deg, rgba(23,36,56,.96), rgba(18,29,46,.9)); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+    .avatar { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; color: #09231c; font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent-2)); margin-bottom: 20px; }
+    .profile-card h2 { margin: 0 0 4px; font-size: 1.3rem; }
+    .profile-card p { margin: 0; font-size: .95rem; }
+    .mini-line { height: 1px; background: var(--line); margin: 20px 0; }
+    .quick { display: grid; gap: 12px; color: var(--muted); font-size: .92rem; }
+    .quick strong { color: var(--text); font-weight: 650; }
+    section { padding: 62px 0; border-top: 1px solid var(--line); }
+    .section-kicker { color: var(--accent); text-transform: uppercase; font-size: .76rem; font-weight: 800; letter-spacing: .12em; }
+    h2.section-title { font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.04em; line-height: 1.15; margin: 8px 0 26px; }
+    .intro { color: var(--muted); max-width: 850px; font-size: 1.03rem; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 30px; }
+    .stat { padding: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 14px; }
+    .stat b { display: block; color: var(--accent); font-size: 1.55rem; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+    .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 19px; }
+    .skill h3 { margin: 0 0 7px; font-size: 1rem; }
+    .skill p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .experience-card, .edu-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .exp-head h3 { margin: 0; font-size: 1.25rem; }
+    .company { color: var(--accent); font-weight: 700; }
+    .date { color: var(--muted); font-size: .9rem; }
+    .experience-card p { color: var(--muted); }
+    ul { color: var(--muted); padding-left: 20px; }
+    li { margin: 7px 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { color: #dce9fa; background: rgba(121,169,255,.1); border: 1px solid rgba(121,169,255,.2); border-radius: 99px; padding: 5px 11px; font-size: .8rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .edu-card h3 { margin: 0 0 5px; }
+    .edu-card p { color: var(--muted); margin: 4px 0; }
+    .contact { background: linear-gradient(135deg, rgba(110,231,194,.09), rgba(121,169,255,.09)); border: 1px solid var(--line); border-radius: 22px; padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact h2 { margin: 0 0 8px; font-size: 1.8rem; }
+    .contact p { margin: 0; color: var(--muted); }
+    footer { padding: 28px 0 38px; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 60px 0; gap: 28px; }
+      .grid { grid-template-columns: repeat(2,1fr); }
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .stats { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1100px); }
+      .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
+      .grid, .two-col { grid-template-columns: 1fr; }
+      .experience-card, .edu-card, .profile-card { padding: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home">Archana<span>.</span></a>
+        <div class="navlinks">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="home" style="border:0">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Open to QA Automation opportunities · Hyderabad</div>
+          <h1>Archana Goud<br><span>QA Automation Engineer</span></h1>
+          <p>Python | Selenium WebDriver | Pytest | BDD | API Testing</p>
+          <p>QA Automation Engineer with 4+ years of experience testing SHELL web and mobile applications at Tata Consultancy Services. I build and maintain automation suites, validate REST APIs and backend data, and support quality delivery across Agile sprints.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/archanagoud-7697111ab" target="_blank" rel="noopener">View LinkedIn ↗</a>
+            <a class="btn btn-secondary" href="#experience">Explore experience ↓</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar" aria-hidden="true">AG</div>
+          <h2>QA Automation Engineer</h2>
+          <p>Python · Selenium · Pytest · API Testing</p>
+          <div class="mini-line"></div>
+          <div class="quick">
+            <div> <strong>Current organisation</strong><br>Tata Consultancy Services</div>
+            <div><strong>Current project</strong><br>OneFPS · Client: SHELL</div>
+            <div><strong>Location</strong><br>Hyderabad, Telangana, India</div>
+            <div><strong>Languages</strong><br>English · Kannada · Hindi · Telugu</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <div class="section-kicker">Profile</div>
+        <h2 class="section-title">Quality-focused. Automation-driven.</h2>
+        <p class="intro">I have 4+ years of QA experience at TCS, working on SHELL web and mobile applications. My work includes developing Python-based Selenium automation using Pytest and BDD with Cucumber, executing regression suites through Jenkins, testing REST APIs with Postman, and validating backend data using SQL. I collaborate in Agile sprints and contribute to functional, regression, smoke, sanity, UI, accessibility and UAT testing. I have also tested AI Copilot features, including prompts, suggestion accuracy and user interaction.</p>
+        <div class="stats">
+          <div class="stat"><b>4+ years</b><span>QA experience at TCS</span></div>
+          <div class="stat"><b>Python</b><span>Test automation</span></div>
+          <div class="stat"><b>Web + Mobile</b><span>SHELL application testing</span></div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-kicker">Technical toolkit</div>
+        <h2 class="section-title">Skills & technologies</h2>
+        <div class="grid">
+          <article class="skill"><h3>Python Automation</h3><p>Python, Selenium WebDriver, Pytest, data-driven automation</p></article>
+          <article class="skill"><h3>BDD Testing</h3><p>Cucumber, Behaviour-Driven Development</p></article>
+          <article class="skill"><h3>API Testing</h3><p>REST API testing with Postman</p></article>
+          <article class="skill"><h3>CI/CD</h3><p>Jenkins, regression suite execution</p></article>
+          <article class="skill"><h3>Test Management</h3><p>Azure DevOps, Jira, test plans, test cases and defects</p></article>
+          <article class="skill"><h3>Data Validation</h3><p>SQL, backend data verification</p></article>
+          <article class="skill"><h3>Testing Practices</h3><p>Functional, regression, smoke, sanity, UI, accessibility, UAT</p></article>
+          <article class="skill"><h3>AI Feature Testing</h3><p>AI Copilot prompts, suggestion accuracy and user interaction</p></article>
+          <article class="skill"><h3>Currently Learning</h3><p>Playwright with Python, Python requests for API automation, GitHub Actions</p></article>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="section-kicker">Professional journey</div>
+        <h2 class="section-title">Experience</h2>
+        <article class="experience-card">
+          <div class="exp-head">
+            <div><h3>Software Engineer</h3><div class="company">Tata Consultancy Services (TCS)</div></div>
+            <div class="date">May 2022 – Present · Hyderabad, India</div>
+          </div>
+          <p>QA engineer supporting SHELL web and mobile applications, with a focus on Python-based test automation and end-to-end quality validation.</p>
+          <ul>
+            <li>Build and maintain Selenium WebDriver automation using Python, Pytest, data-driven testing and BDD with Cucumber.</li>
+            <li>Execute automated regression suites through Jenkins.</li>
+            <li>Test REST APIs using Postman and verify backend data using SQL.</li>
+            <li>Create test plans and test cases in Azure DevOps; track defects in Azure DevOps and Jira.</li>
+            <li>Perform functional, smoke, sanity, regression, UI, accessibility and UAT testing within Agile sprints.</li>
+            <li>Test AI Copilot features, including prompts, suggestion accuracy and user interaction.</li>
+            <li>Prepare and share WSR, MBR and QBR quality reports with stakeholders.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">OneFPS · May 2023 – Present</span>
+            <span class="tag">SHELL Web & Mobile</span>
+            <span class="tag">AI Copilot Features · May 2022 – May 2023</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="education">
+        <div class="section-kicker">Education & certifications</div>
+        <h2 class="section-title">Learning foundation</h2>
+        <div class="two-col">
+          <article class="edu-card">
+            <h3>Bachelor of Engineering – Computer Science</h3>
+            <p>PDA College of Engineering</p>
+            <p>2017 – 2021</p>
+          </article>
+          <article class="edu-card">
+            <h3>Java Full Stack</h3>
+            <p>Pentagon Space</p>
+            <p>January 2022 – December 2022</p>
+          </article>
+          <article class="edu-card">
+            <h3>Advanced Java Course</h3>
+            <p>Certification</p>
+          </article>
+          <article class="edu-card">
+            <h3>Python Course</h3>
+            <p>Certification</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact">
+          <div>
+            <div class="section-kicker">Let's connect</div>
+            <h2>Looking for a QA Automation Engineer?</h2>
+            <p>I'm open to QA Automation opportunities in Hyderabad. Connect with me on LinkedIn.</p>
+          </div>
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/archanagoud-7697111ab" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> Archana Goud · QA Automation Engineer · Hyderabad, India</div>
+  </footer>
+</body>
+</html>
